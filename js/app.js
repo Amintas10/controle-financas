@@ -860,6 +860,39 @@ if (navigator.share) {
   });
 }
 
+// Menu hambúrguer do celular: abre/fecha a gaveta com as seções.
+// No computador o botão fica escondido e o menu lateral é fixo.
+function definirMenuMobile(aberto) {
+  $('menu-lateral').classList.toggle('aberto', aberto);
+  $('menu-fundo').hidden = !aberto;
+  $('menu-hamburguer').classList.toggle('aberto', aberto);
+  $('menu-hamburguer').setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  $('menu-hamburguer').setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  document.body.classList.toggle('menu-aberto', aberto);
+}
+$('menu-hamburguer').addEventListener('click', () => {
+  definirMenuMobile(!$('menu-lateral').classList.contains('aberto'));
+});
+$('menu-fechar').addEventListener('click', () => definirMenuMobile(false));
+$('menu-fundo').addEventListener('click', () => definirMenuMobile(false));
+document.querySelectorAll('#menu-lateral nav a').forEach((link) => {
+  link.addEventListener('click', () => definirMenuMobile(false));
+});
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape') definirMenuMobile(false);
+});
+
+// Botão voltar ao topo: aparece depois de rolar um pouco a página
+// (que é longa no celular) e volta suave para o início.
+function atualizarVoltarTopo() {
+  $('voltar-topo').hidden = window.scrollY <= 400;
+}
+window.addEventListener('scroll', atualizarVoltarTopo, { passive: true });
+atualizarVoltarTopo();
+$('voltar-topo').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 // Saudação conforme a hora (atualiza sozinha se virar o período)
 desenharSaudacao();
 setInterval(desenharSaudacao, 60000);

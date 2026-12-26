@@ -6,13 +6,14 @@
 <title>Controle de Finanças</title>
 <meta name="description" content="Controle suas finanças: entradas, gastos, contas a vencer, limite de gasto e meta de economia. Seus dados ficam salvos no seu aparelho.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="layout">
 
-  <!-- Menu lateral -->
-  <aside class="menu">
+  <!-- Menu lateral (no celular vira gaveta aberta pelo hambúrguer) -->
+  <aside class="menu" id="menu-lateral">
+    <button type="button" id="menu-fechar" aria-label="Fechar menu" title="Fechar menu">✕</button>
     <div class="logo">💰 <span>Finanças</span></div>
     <nav>
       <a href="#" class="ativo">🏠 Início</a>
@@ -25,10 +26,14 @@
     </nav>
     <p class="menu-rodape">Seus dados ficam<br>no seu aparelho.</p>
   </aside>
+  <div id="menu-fundo" hidden></div>
 
   <!-- Conteúdo -->
   <main class="conteudo">
     <header class="topo">
+      <button type="button" id="menu-hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
       <div>
         <h1 id="saudacao">Olá 👋</h1>
         <p class="subtitulo">Veja como está seu dinheiro neste mês.</p>
@@ -223,6 +228,9 @@
   </form>
 </div>
 
+<!-- Voltar ao topo (aparece ao rolar, acima do botão do assistente) -->
+<button type="button" id="voltar-topo" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>↑</button>
+
 <!-- Assistente local (chat no canto, sem internet) -->
 <button id="assistente-botao" title="Assistente de finanças">💬 Assistente <span id="assistente-selo" hidden></span></button>
 <section id="assistente-painel" hidden>
@@ -245,7 +253,7 @@
   </form>
 </section>
 
-<script src="js/app.js?v=2"></script>
-<script src="js/assistente.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/assistente.js?v=3"></script>
 </body>
 </html>

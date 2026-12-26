@@ -2,6 +2,7 @@
    Controle de Finanças - visual azul escuro
    ========================================================== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 [hidden] { display: none !important; }
 body {
   font-family: "Segoe UI", Arial, sans-serif;
@@ -28,6 +29,40 @@ body {
 .menu nav a:hover { background: #0d1f42; color: #fff; }
 .menu nav a.ativo { background: #123a7d; color: #fff; }
 .menu-rodape { margin-top: auto; color: #5f739e; font-size: 13px; line-height: 1.5; }
+
+/* Hambúrguer e fechar: só aparecem no celular (ver media query abaixo) */
+#menu-hamburguer, #menu-fechar { display: none; }
+#menu-hamburguer {
+  width: 44px; height: 44px; flex-shrink: 0; cursor: pointer;
+  background: #0d1f42; border: 1px solid #1c3a75; border-radius: 10px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+#menu-hamburguer span {
+  display: block; width: 20px; height: 2px; border-radius: 2px;
+  background: #e8eefc; transition: transform .25s, opacity .25s;
+}
+#menu-hamburguer.aberto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#menu-hamburguer.aberto span:nth-child(2) { opacity: 0; }
+#menu-hamburguer.aberto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+#menu-fechar {
+  align-self: flex-end; width: 38px; height: 38px; cursor: pointer;
+  background: #0d1f42; color: #e8eefc; border: 1px solid #1c3a75;
+  border-radius: 10px; font-size: 16px;
+}
+#menu-fundo {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(2, 6, 18, .65);
+}
+body.menu-aberto { overflow: hidden; }
+
+/* Botão voltar ao topo (acima do botão do assistente) */
+#voltar-topo {
+  position: fixed; right: 20px; bottom: 84px; z-index: 29;
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  background: #0d1f42; color: #fff; border: 1px solid #2f76ff;
+  font-size: 20px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+#voltar-topo:hover { background: #123a7d; }
 
 /* ---------- Conteúdo ---------- */
 .conteudo { flex: 1; padding: 28px; max-width: 1400px; margin: 0 auto; width: 100%; }
@@ -207,10 +242,20 @@ input, select {
   .cartoes { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-  .menu { display: none; }
+  /* Menu vira gaveta: escondido fora da tela, abre pelo hambúrguer */
+  .menu {
+    position: fixed; left: 0; top: 0; z-index: 50;
+    width: min(280px, 85vw); height: 100dvh; overflow-y: auto;
+    transform: translateX(-105%); transition: transform .25s ease;
+    box-shadow: 16px 0 40px rgba(0,0,0,.55);
+  }
+  .menu.aberto { transform: none; }
+  #menu-hamburguer { display: flex; }
+  #menu-fechar { display: block; }
   .conteudo { padding: 18px; }
   .cartoes { grid-template-columns: 1fr; }
   .conta-form { grid-template-columns: 1fr; }
+  #voltar-topo { right: 12px; bottom: 76px; }
 }
 
 /* ---------- Assistente (chat no canto) ---------- */
