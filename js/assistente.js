@@ -306,13 +306,15 @@ if (typeof document !== 'undefined') {
     avisosMostrados = true;
     const avisos = gerarAvisos(dadosAtuais(), new Date());
     const selo = document.getElementById('assistente-selo');
+    const nome = String((typeof estado !== 'undefined' && estado.nome) || '').trim();
+    const oi = nome ? `Oi, ${nome}!` : 'Oi!';
     if (avisos.length) {
       selo.textContent = avisos.length;
       selo.hidden = false;
-      adicionarMensagem('Oi, Mestre! Tenho avisos para você:\n' + avisos.join('\n'), 'assistente');
+      adicionarMensagem(oi + ' Tenho avisos para você:\n' + avisos.join('\n'), 'assistente');
     } else {
       selo.hidden = true;
-      adicionarMensagem('Oi, Mestre! Sou seu assistente de finanças. ' + TEXTO_AJUDA, 'assistente');
+      adicionarMensagem(oi + ' Sou seu assistente de finanças. ' + TEXTO_AJUDA, 'assistente');
     }
   };
 

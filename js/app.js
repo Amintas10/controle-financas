@@ -588,7 +588,7 @@ function desenharGrafico() {
     dias.push(d);
   }
   const valores = dias.map(d => {
-    const texto = d.toISOString().slice(0, 10);
+    const texto = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const doDia = estado.transacoes.filter(t => t.data === texto);
     return {
       entrada: doDia.filter(t => t.tipo === 'entrada').reduce((s, t) => s + t.valor, 0),
@@ -685,7 +685,7 @@ function abrirFormulario(transacao, tipoInicial) {
   $('campo-categoria').value = transacao ? transacao.categoria
     : tipoInicial === 'entrada' ? 'Trabalho' : 'Alimentação';
   $('campo-valor').value = transacao ? transacao.valor : '';
-  $('campo-data').value = transacao ? transacao.data : new Date().toISOString().slice(0, 10);
+  $('campo-data').value = transacao ? transacao.data : hojeISO();
   // Repetir só faz sentido ao criar; ao editar, o fixo se cancela
   // no painel "Fixos mensais".
   $('campo-repetir').checked = false;
