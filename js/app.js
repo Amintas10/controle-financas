@@ -674,12 +674,16 @@ function desenharLista(doMes) {
 }
 
 // ---------- Formulário ----------
-function abrirFormulario(transacao) {
+function abrirFormulario(transacao, tipoInicial) {
   estado.editandoId = transacao ? transacao.id : null;
-  $('form-titulo').textContent = transacao ? 'Editar lançamento' : 'Novo lançamento';
-  $('campo-tipo').value = transacao ? transacao.tipo : 'gasto';
+  $('form-titulo').textContent = transacao ? 'Editar lançamento'
+    : tipoInicial === 'entrada' ? 'Nova entrada'
+    : tipoInicial === 'gasto' ? 'Novo gasto'
+    : 'Novo lançamento';
+  $('campo-tipo').value = transacao ? transacao.tipo : (tipoInicial || 'gasto');
   $('campo-descricao').value = transacao ? transacao.descricao : '';
-  $('campo-categoria').value = transacao ? transacao.categoria : 'Alimentação';
+  $('campo-categoria').value = transacao ? transacao.categoria
+    : tipoInicial === 'entrada' ? 'Trabalho' : 'Alimentação';
   $('campo-valor').value = transacao ? transacao.valor : '';
   $('campo-data').value = transacao ? transacao.data : new Date().toISOString().slice(0, 10);
   // Repetir só faz sentido ao criar; ao editar, o fixo se cancela
@@ -880,6 +884,27 @@ document.querySelectorAll('#menu-lateral nav a').forEach((link) => {
 });
 document.addEventListener('keydown', (evento) => {
   if (evento.key === 'Escape') definirMenuMobile(false);
+});
+
+// Ações rápidas do menu: lançar sem precisar rolar a página até
+// achar o botão. Todas fecham o menu (no celular) antes de agir.
+$('acao-entrada').addEventListener('click', () => {
+  definirMenuMobile(false);
+  abrirFormulario(null, 'entrada');
+});
+$('acao-gasto').addEventListener('click', () => {
+  definirMenuMobile(false);
+  abrirFormulario(null, 'gasto');
+});
+$('acao-conta').addEventListener('click', () => {
+  definirMenuMobile(false);
+  $('contas').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => $('conta-nome').focus({ preventScroll: true }), 350);
+});
+$('acao-assistente').addEventListener('click', () => {
+  definirMenuMobile(false);
+  if ($('assistente-painel').hidden) $('assistente-botao').click();
+  else $('assistente-campo').focus();
 });
 
 // Botão voltar ao topo: aparece depois de rolar um pouco a página

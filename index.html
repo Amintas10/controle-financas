@@ -6,7 +6,7 @@
 <title>Controle de Finanças</title>
 <meta name="description" content="Controle suas finanças: entradas, gastos, contas a vencer, limite de gasto e meta de economia. Seus dados ficam salvos no seu aparelho.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="layout">
@@ -24,6 +24,13 @@
       <a href="#meta">🎯 Meta</a>
       <a href="#limite">🚦 Limite de gasto</a>
     </nav>
+    <div class="menu-acoes">
+      <p class="menu-acoes-titulo">Ações rápidas</p>
+      <button type="button" class="menu-acao" id="acao-entrada">➕ Nova entrada</button>
+      <button type="button" class="menu-acao" id="acao-gasto">➖ Novo gasto</button>
+      <button type="button" class="menu-acao" id="acao-conta">⏰ Nova conta</button>
+      <button type="button" class="menu-acao" id="acao-assistente">💬 Assistente</button>
+    </div>
     <p class="menu-rodape">Seus dados ficam<br>no seu aparelho.</p>
   </aside>
   <div id="menu-fundo" hidden></div>
@@ -253,7 +260,7 @@
   </form>
 </section>
 
-<script src="js/app.js?v=3"></script>
-<script src="js/assistente.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/assistente.js?v=4"></script>
 </body>
 </html>

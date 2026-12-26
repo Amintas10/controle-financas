@@ -28,6 +28,17 @@ body {
 }
 .menu nav a:hover { background: #0d1f42; color: #fff; }
 .menu nav a.ativo { background: #123a7d; color: #fff; }
+.menu-acoes { display: flex; flex-direction: column; gap: 6px; }
+.menu-acoes-titulo {
+  color: #5f739e; font-size: 12px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; padding: 0 14px 2px;
+}
+.menu-acao {
+  background: #0d1f42; color: #e8eefc; border: 1px solid #1c3a75;
+  padding: 11px 14px; border-radius: 10px; font-size: 15px;
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.menu-acao:hover { background: #123a7d; color: #fff; }
 .menu-rodape { margin-top: auto; color: #5f739e; font-size: 13px; line-height: 1.5; }
 
 /* Hambúrguer e fechar: só aparecem no celular (ver media query abaixo) */
