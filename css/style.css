@@ -264,6 +264,13 @@ input, select {
   #menu-hamburguer { display: flex; }
   #menu-fechar { display: block; }
   .conteudo { padding: 18px; }
+  /* Cabeçalho no celular: hambúrguer à esquerda e saudação logo ao lado,
+     alinhada à esquerda (sem o space-between jogar o nome pra direita) */
+  .topo { justify-content: flex-start; gap: 12px; }
+  .topo > div:not(.topo-acoes):not(.mes-nav) { flex: 1 1 auto; min-width: 0; }
+  .topo h1 { font-size: 24px; line-height: 1.2; }
+  .topo .subtitulo { font-size: 14px; }
+  .topo-acoes, .mes-nav { flex-basis: 100%; }
   .cartoes { grid-template-columns: 1fr; }
   .conta-form { grid-template-columns: 1fr; }
   #voltar-topo { right: 12px; bottom: 76px; }
