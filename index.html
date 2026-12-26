@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Finanças</title>
+<meta name="description" content="Controle suas finanças: entradas, gastos, contas a vencer, limite de gasto e meta de economia. Seus dados ficam salvos no seu aparelho.">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="layout">
+
+  <!-- Menu lateral -->
+  <aside class="menu">
+    <div class="logo">💰 <span>Finanças</span></div>
+    <nav>
+      <a href="#" class="ativo">🏠 Início</a>
+      <a href="#contas">⏰ Contas a pagar</a>
+      <a href="#fixos">🔁 Fixos mensais</a>
+      <a href="#transacoes">🧾 Transações</a>
+      <a href="#categorias">🏷️ Categorias</a>
+      <a href="#meta">🎯 Meta</a>
+      <a href="#limite">🚦 Limite de gasto</a>
+    </nav>
+    <p class="menu-rodape">Seus dados ficam<br>no seu aparelho.</p>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="conteudo">
+    <header class="topo">
+      <div>
+        <h1 id="saudacao">Olá 👋</h1>
+        <p class="subtitulo">Veja como está seu dinheiro neste mês.</p>
+        <form class="nome-form" id="nome-form" hidden>
+          <input type="text" id="nome-campo" placeholder="Seu nome (ex.: Ana)" maxlength="60" autocomplete="name">
+          <button type="submit" class="botao">Salvar nome</button>
+          <button type="button" class="botao cinza" id="nome-cancelar">Agora não</button>
+        </form>
+        <button type="button" class="nome-editar" id="nome-editar">✏️ Informar meu nome</button>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="botao cinza" id="copiar-link" title="Copia o endereço deste site para mandar para outras pessoas">🔗 Copiar link do site</button>
+        <button type="button" class="botao cinza" id="compartilhar-link" title="Compartilhar o link deste site" hidden>📤 Compartilhar</button>
+      </div>
+      <div class="mes-nav">
+        <button id="mes-anterior" title="Mês anterior">‹</button>
+        <strong id="mes-atual"></strong>
+        <button id="mes-proximo" title="Próximo mês">›</button>
+      </div>
+    </header>
+
+    <!-- Aviso de conta vencendo (aparece só quando tem conta vencida ou vencendo hoje) -->
+    <div class="alerta-contas" id="alerta-contas" hidden></div>
+
+    <!-- Cartões de resumo -->
+    <section class="cartoes">
+      <div class="cartao destaque">
+        <span>Saldo total</span>
+        <strong id="saldo">R$ 0,00</strong>
+        <small id="saldo-info">de todos os meses</small>
+      </div>
+      <div class="cartao">
+        <span>Entradas do mês</span>
+        <strong class="verde" id="entradas">R$ 0,00</strong>
+        <small>o que entrou</small>
+      </div>
+      <div class="cartao">
+        <span>Saídas do mês</span>
+        <strong class="vermelho" id="saidas">R$ 0,00</strong>
+        <small>o que saiu</small>
+      </div>
+      <div class="cartao">
+        <span>Economia do mês</span>
+        <strong id="economia">R$ 0,00</strong>
+        <small id="economia-info">entradas − saídas</small>
+      </div>
+    </section>
+
+    <div class="colunas">
+      <div class="coluna-principal">
+        <!-- Comparação com o mês passado -->
+        <section class="painel" id="comparacao">
+          <h2>📊 Comparação com o mês passado</h2>
+          <div id="comparacao-conteudo"><p class="vazio">Carregando...</p></div>
+        </section>
+
+        <!-- Gráfico -->
+        <section class="painel">
+          <h2>Últimos 7 dias</h2>
+          <div class="grafico" id="grafico"></div>
+          <div class="legenda"><span class="ponto verde-bg"></span> Entradas
+          <span class="ponto vermelho-bg"></span> Saídas</div>
+        </section>
+
+        <!-- Contas a pagar -->
+        <section class="painel" id="contas">
+          <h2>⏰ Contas a pagar</h2>
+          <form class="conta-form" id="conta-form">
+            <input type="text" id="conta-nome" placeholder="Nome da conta (ex.: luz, internet)" required>
+            <input type="number" id="conta-valor" min="0.01" step="0.01" placeholder="Valor (R$)" required>
+            <input type="date" id="conta-vencimento" required>
+            <button type="submit" class="botao">+ Cadastrar conta</button>
+            <label class="repetir"><input type="checkbox" id="conta-repetir"> 🔁 Repetir todo mês (conta fixa)</label>
+          </form>
+          <p class="erro" id="conta-erro" hidden></p>
+          <div id="lista-contas"></div>
+        </section>
+
+        <!-- Fixos mensais -->
+        <section class="painel" id="fixos">
+          <h2>🔁 Fixos mensais</h2>
+          <p class="subtitulo" style="margin-bottom:12px">Lançamentos e contas marcados para repetir todo mês entram sozinhos. Para criar um, marque “Repetir todo mês” ao adicionar.</p>
+          <div id="lista-fixos"><p class="vazio">Nenhum fixo mensal ainda.</p></div>
+        </section>
+
+        <!-- Categorias -->
+        <section class="painel" id="categorias">
+          <h2>Gastos por categoria</h2>
+          <div id="pizza-categorias"></div>
+          <div id="lista-categorias"><p class="vazio">Nenhum gasto neste mês ainda.</p></div>
+        </section>
+
+        <!-- Meta -->
+        <section class="painel" id="meta">
+          <h2>🎯 Meta de economia mensal</h2>
+          <div class="meta-linha">
+            <input type="number" id="meta-valor" min="0" step="0.01" placeholder="Ex.: 500">
+            <button class="botao" id="meta-salvar">Salvar meta</button>
+          </div>
+          <div class="barra"><div class="barra-preenchida" id="meta-barra"></div></div>
+          <p class="meta-info" id="meta-info">Defina uma meta para acompanhar.</p>
+        </section>
+
+        <!-- Limite de gasto -->
+        <section class="painel" id="limite">
+          <h2>🚦 Limite de gasto do mês</h2>
+          <p class="subtitulo" style="margin-bottom:12px">Defina um teto de gastos. Ao chegar a 80% você recebe um aviso amarelo; se passar do limite, o aviso fica vermelho, aqui e no assistente.</p>
+          <div class="meta-linha">
+            <input type="number" id="limite-geral-valor" min="0" step="0.01" placeholder="Limite geral do mês (R$)">
+            <button class="botao" id="limite-geral-salvar">Salvar limite</button>
+            <button class="botao cinza" id="limite-geral-remover">Remover</button>
+          </div>
+          <div id="limite-geral-info"></div>
+          <h3 class="contas-grupo proxima">Limite por categoria (opcional)</h3>
+          <div class="limite-categoria-linha">
+            <select id="limite-categoria-nome">
+              <option>Alimentação</option>
+              <option>Transporte</option>
+              <option>Moradia</option>
+              <option>Contas</option>
+              <option>Lazer e jogos</option>
+              <option>Saúde</option>
+              <option>Trabalho</option>
+              <option>Outros</option>
+            </select>
+            <input type="number" id="limite-categoria-valor" min="0" step="0.01" placeholder="Valor (R$)">
+            <button class="botao" id="limite-categoria-salvar">Salvar</button>
+          </div>
+          <div id="lista-limites-categoria"></div>
+        </section>
+      </div>
+
+      <!-- Transações -->
+      <section class="painel transacoes" id="transacoes">
+        <div class="transacoes-topo">
+          <h2>Transações</h2>
+          <span class="transacoes-botoes">
+            <button class="botao cinza" id="exportar" title="Baixa os lançamentos do mês exibido em planilha (CSV para Excel)">⬇ Exportar planilha</button>
+            <button class="botao" id="abrir-form">+ Adicionar</button>
+          </span>
+        </div>
+        <input type="search" id="busca" placeholder="🔎 Buscar lançamento...">
+        <select id="filtro">
+          <option value="todos">Todos</option>
+          <option value="entrada">Só entradas</option>
+          <option value="gasto">Só gastos</option>
+        </select>
+        <ul class="lista" id="lista"></ul>
+        <p class="vazio" id="lista-vazia">Nenhum lançamento neste mês.<br>Clique em <strong>+ Adicionar</strong> para começar.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Formulário (janela) -->
+<div class="fundo-janela" id="fundo-janela" hidden>
+  <form class="janela" id="formulario">
+    <h2 id="form-titulo">Novo lançamento</h2>
+    <label>Tipo
+      <select id="campo-tipo">
+        <option value="gasto">Gasto (saída)</option>
+        <option value="entrada">Entrada</option>
+      </select>
+    </label>
+    <label>Descrição
+      <input type="text" id="campo-descricao" placeholder="Ex.: Mercado, salário, jogo..." required>
+    </label>
+    <label>Categoria
+      <select id="campo-categoria">
+        <option>Alimentação</option>
+        <option>Transporte</option>
+        <option>Moradia</option>
+        <option>Contas</option>
+        <option>Lazer e jogos</option>
+        <option>Saúde</option>
+        <option>Trabalho</option>
+        <option>Outros</option>
+      </select>
+    </label>
+    <label>Valor (R$)
+      <input type="number" id="campo-valor" min="0.01" step="0.01" placeholder="0,00" required>
+    </label>
+    <label>Data
+      <input type="date" id="campo-data" required>
+    </label>
+    <label class="repetir" id="repetir-linha"><input type="checkbox" id="campo-repetir"> 🔁 Repetir todo mês (fixo mensal)</label>
+    <p class="erro" id="form-erro" hidden></p>
+    <div class="janela-botoes">
+      <button type="button" class="botao cinza" id="fechar-form">Cancelar</button>
+      <button type="submit" class="botao">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Assistente local (chat no canto, sem internet) -->
+<button id="assistente-botao" title="Assistente de finanças">💬 Assistente <span id="assistente-selo" hidden></span></button>
+<section id="assistente-painel" hidden>
+  <header>
+    <strong>🤖 Assistente de finanças</strong>
+    <button id="assistente-fechar" title="Fechar">✕</button>
+  </header>
+  <div id="assistente-mensagens"></div>
+  <div class="assistente-exemplos">
+    <button type="button" class="assistente-exemplo">quanto gastei esse mês?</button>
+    <button type="button" class="assistente-exemplo">qual meu saldo?</button>
+    <button type="button" class="assistente-exemplo">quais contas vencem?</button>
+    <button type="button" class="assistente-exemplo">compare com o mês passado</button>
+    <button type="button" class="assistente-exemplo">como está meu limite?</button>
+    <button type="button" class="assistente-exemplo">ajuda</button>
+  </div>
+  <form id="assistente-form">
+    <input type="text" id="assistente-campo" placeholder="Ex.: gastei 50 no mercado" autocomplete="off">
+    <button type="submit" class="botao">Enviar</button>
+  </form>
+</section>
+
+<script src="js/app.js?v=1"></script>
+<script src="js/assistente.js?v=1"></script>
+</body>
+</html>
