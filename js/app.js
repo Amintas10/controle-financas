@@ -10,6 +10,7 @@ const estado = {
   recorrencias: [],
   limites: { geral: 0, categorias: {} },
   nome: '',
+  dadosCarregados: false,
   mes: new Date(),      // mês que está sendo exibido
   editandoId: null,     // id do lançamento em edição (ou null)
 };
@@ -226,6 +227,7 @@ async function chamarApi(corpo) {
   estado.recorrencias = dados.recorrencias || [];
   estado.limites = dados.limites || { geral: 0, categorias: {} };
   estado.nome = dados.nome || '';
+  estado.dadosCarregados = true;
   desenhar();
 }
 
@@ -249,10 +251,16 @@ function saudacaoPorHora(hora, nome) {
   return nomeLimpo ? `${periodo}, ${nomeLimpo} 👋` : `${periodo} 👋`;
 }
 function desenharSaudacao() {
-  $('saudacao').textContent = saudacaoPorHora(new Date().getHours(), estado.nome);
-  $('nome-editar').textContent = estado.nome
-    ? '✏️ Editar meu nome'
-    : '✏️ Informar meu nome para a saudação';
+  const temNome = Boolean(String(estado.nome || '').trim());
+  const saudacao = $('saudacao');
+  saudacao.textContent = saudacaoPorHora(new Date().getHours(), estado.nome);
+  // Com nome salvo, nenhum campo/botão de nome fica na tela: só a
+  // saudação. Para trocar depois, clicar na própria saudação abre
+  // a edição. Sem nome, o convite para informar continua aparecendo.
+  saudacao.classList.toggle('saudacao-clicavel', temNome);
+  saudacao.title = temNome ? 'Clique para trocar o nome' : '';
+  $('nome-editar').textContent = '✏️ Informar meu nome para a saudação';
+  $('nome-editar').hidden = !estado.dadosCarregados || temNome || !$('nome-form').hidden;
 }
 
 // ---------- Desenhar a tela ----------
@@ -779,23 +787,30 @@ $('meta-salvar').addEventListener('click', async () => {
   catch (e) { alert(e.message); }
 });
 
-// Nome para a saudação: informar/editar uma vez, sem travar o uso
-$('nome-editar').addEventListener('click', () => {
+// Nome para a saudação: informar uma vez; depois de salvo, o campo
+// e o botão somem e só fica a saudação com o nome. Para trocar o
+// nome depois, clicar na própria saudação reabre a edição.
+function abrirEdicaoNome() {
   $('nome-campo').value = estado.nome || '';
   $('nome-form').hidden = false;
   $('nome-editar').hidden = true;
   $('nome-campo').focus();
+  $('nome-campo').select();
+}
+$('nome-editar').addEventListener('click', abrirEdicaoNome);
+$('saudacao').addEventListener('click', () => {
+  if (String(estado.nome || '').trim()) abrirEdicaoNome();
 });
 $('nome-cancelar').addEventListener('click', () => {
   $('nome-form').hidden = true;
-  $('nome-editar').hidden = false;
+  desenharSaudacao();
 });
 $('nome-form').addEventListener('submit', async (evento) => {
   evento.preventDefault();
   try {
     await chamarApi({ acao: 'nome', nome: $('nome-campo').value.trim() });
     $('nome-form').hidden = true;
-    $('nome-editar').hidden = false;
+    desenharSaudacao();
   } catch (e) { alert(e.message); }
 });
 

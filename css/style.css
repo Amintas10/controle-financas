@@ -2,6 +2,7 @@
    Controle de Finanças - visual azul escuro
    ========================================================== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #050b18;
@@ -32,6 +33,7 @@ body {
 .conteudo { flex: 1; padding: 28px; max-width: 1400px; margin: 0 auto; width: 100%; }
 .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .topo h1 { font-size: 28px; }
+.topo h1.saudacao-clicavel { cursor: pointer; }
 .subtitulo { color: #8fa5cc; margin-top: 4px; }
 .nome-editar {
   background: none; border: none; cursor: pointer; padding: 4px 0;
